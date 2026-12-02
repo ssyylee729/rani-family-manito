@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 파티가 끝나면 자동으로 잠기도록 날짜 제한을 걸어둡니다.
+    function open() { return request.time < timestamp.date(2027, 1, 31); }
+
+    match /events/{eventId} {
+      allow read, write: if open();
+
+      match /participants/{pid} {
+        allow read, update, delete: if open();
+        allow create: if open()
+          && request.resource.data.nickname is string
+          && request.resource.data.nickname.size() > 0
+          && request.resource.data.nickname.size() <= 20
+          && request.resource.data.photo is string
+          && request.resource.data.photo.size() < 400000;
+      }
+    }
+  }
+}

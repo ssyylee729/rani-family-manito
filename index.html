@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>라니네 크리스마스 마니또 🎁</title>
+  <meta property="og:title" content="라니네 크리스마스 마니또 🎁" />
+  <meta property="og:description" content="닉네임·사진·비밀번호 등록하고 나만의 마니또를 확인하라냥 🐾" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="paper">
+    <div class="bow" aria-hidden="true">🎀</div>
+
+    <header class="hero">
+      <img class="rani" src="assets/rani.jpg" alt="산타모자를 쓴 라니" />
+      <div>
+        <p class="eyebrow">RANI'S</p>
+        <h1><span class="script">Secret Manito</span></h1>
+        <p class="sub">크리스마스 걸즈나잇 · 12.12 SAT</p>
+      </div>
+    </header>
+
+    <button class="link-btn" id="inviteBtn" type="button">💌 초대장 다시 보기</button>
+
+    <section id="setupNotice" class="notice hidden">
+      <b>👀 미리보기 모드</b>
+      <p>Firebase 설정 전이라 등록 내용이 <b>이 브라우저에만</b> 저장돼요.<br />친구들과 함께 쓰려면 <code>config.js</code>에 Firebase 설정값을 넣어주세요.</p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="status" id="status">불러오는 중…</div>
+
+      <ul class="grid" id="grid"></ul>
+
+      <div class="actions">
+        <button class="btn primary" id="drawBtn" type="button">🎁 마니또 뽑기</button>
+        <p class="hint" id="drawHint"></p>
+      </div>
+
+      <footer class="foot">
+        <p>🔒 비밀번호는 이 기기 밖으로 나가지 않아요. 뽑기 결과도 각자 비밀번호로 잠겨 있어서<br />뽑기 버튼을 누른 사람도, 라니도 다른 사람의 마니또는 몰라요.</p>
+        <button class="link-btn small" id="resetBtn" type="button">다시 뽑기</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 등록 모달 -->
+  <dialog id="registerDlg" class="dlg">
+    <form id="registerForm" method="dialog">
+      <h2>🎄 마니또 참여하기</h2>
+      <label class="photo-pick">
+        <input type="file" id="photoInput" accept="image/*" hidden />
+        <span class="polaroid big"><img id="photoPreview" alt="" /><span class="ph" id="photoPh">📷<br />사진 고르기</span></span>
+      </label>
+      <label class="field">닉네임
+        <input id="nickInput" maxlength="12" autocomplete="off" placeholder="예) 루돌프" required />
+      </label>
+      <label class="field">비밀번호 <small>(4자 이상)</small>
+        <input id="pwInput" type="password" minlength="4" autocomplete="new-password" required />
+      </label>
+      <label class="field">비밀번호 확인
+        <input id="pw2Input" type="password" minlength="4" autocomplete="new-password" required />
+      </label>
+      <p class="warn">⚠️ 비밀번호를 잊으면 마니또를 볼 수 없어요. 꼭 기억해 두세요!</p>
+      <p class="error" id="registerErr"></p>
+      <div class="row">
+        <button class="btn ghost" type="button" data-close>취소</button>
+        <button class="btn primary" type="submit" id="registerSubmit">등록하기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 비밀번호 모달 -->
+  <dialog id="pwDlg" class="dlg">
+    <form id="pwForm" method="dialog">
+      <div class="polaroid"><img id="pwPhoto" alt="" /></div>
+      <h2 id="pwTitle"></h2>
+      <p class="muted" id="pwDesc"></p>
+      <label class="field">비밀번호
+        <input id="pwCheckInput" type="password" autocomplete="current-password" required />
+      </label>
+      <p class="error" id="pwErr"></p>
+      <div class="row">
+        <button class="btn ghost" type="button" data-close>닫기</button>
+        <button class="btn primary" type="submit" id="pwSubmit">확인</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 결과 모달 -->
+  <dialog id="revealDlg" class="dlg reveal">
+    <div id="revealBox"></div>
+  </dialog>
+
+  <!-- 초대장 -->
+  <dialog id="inviteDlg" class="dlg invite">
+    <img src="assets/invite.jpg" alt="라니의 크리스마스 걸즈나잇 초대장" />
+    <button class="btn ghost" type="button" data-close>닫기</button>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
