@@ -15,8 +15,8 @@
 html, body { margin: 0; }
 body {
   min-height: 100vh;
-  font-family: "Gaegu", "Apple SD Gothic Neo", sans-serif;
-  font-size: 19px;
+  font-family: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+  font-size: 17px;
   color: var(--ink);
   background-color: #8f1d24;
   background-image:
@@ -70,7 +70,7 @@ body {
 }
 .eyebrow { margin: 0; color: var(--red); font-weight: 700; letter-spacing: .15em; font-size: 17px; }
 h1 { margin: 0; line-height: 1; }
-.script { font-family: "Dancing Script", cursive; color: var(--red); font-size: clamp(40px, 9vw, 60px); text-shadow: 1px 2px 0 rgba(0,0,0,.08); }
+.script { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 800; color: var(--red); font-size: clamp(34px, 8vw, 52px); text-shadow: 1px 2px 0 rgba(0,0,0,.08); }
 .sub { margin: 6px 0 0; color: var(--green); font-weight: 700; }
 
 .status {
@@ -160,8 +160,8 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .8em; background:
 /* 결과 */
 .reveal { width: min(92vw, 360px); }
 .big-emoji { font-size: 64px; }
-.gift { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 20px 0 10px; }
-.gift-emoji { font-size: 110px; animation: wiggle 1.2s ease-in-out infinite; }
+.gift { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; justify-content: center; flex-direction: column; align-items: center; padding: 20px 0 10px; }
+.gift-emoji { display: inline-block; line-height: 1; font-size: 110px; animation: wiggle 1.2s ease-in-out infinite; }
 .gift.open .gift-emoji { animation: pop .65s ease-in forwards; }
 @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
 @keyframes pop { 40% { transform: scale(1.25) rotate(-6deg); } 100% { transform: scale(0); opacity: 0; } }
@@ -184,7 +184,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .8em; background:
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
 
 @media (max-width: 480px) {
-  body { font-size: 18px; padding-top: 30px; }
+  body { font-size: 16px; padding-top: 30px; }
   .paper { padding: 42px 14px 24px; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .rani { width: 82px; height: 90px; }

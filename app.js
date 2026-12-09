@@ -14,7 +14,7 @@ const {
 } = store;
 
 const $ = (id) => document.getElementById(id);
-const MIN_PEOPLE = 3;
+const MIN_PEOPLE = 6;
 
 /* ---------------- 공통 UI ---------------- */
 document.querySelectorAll("[data-close]").forEach((b) =>
@@ -378,7 +378,7 @@ function start() {
     name.textContent = target.nickname;
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "12월 25일 대전집에서 짠! 그때까지 몰래몰래 선물 준비하자냥 🐾 엄마 아빠한테도 비밀이야!";
+    note.textContent = "할아버지 생신 겸 크리스마스 기념으로 라니가 시크릿 마니또 이벤트를 준비했다냥 🎂🎄 선물은 2만원 이내로 몰래몰래 준비해 줘! 이번엔 라니가 못 가서 너무 아쉽다옹ㅠㅠ 다음번엔 라니도 꼭 필참하게 해달라냥 🐾 (이 화면은 아무한테도 보여주지 마!)";
     result.append(lead, pol, name, note, closeButton("쉿, 닫기 🤫"));
 
     gift.onclick = () => {
