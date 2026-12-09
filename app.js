@@ -281,7 +281,7 @@ function start() {
     $("pwPhoto").src = safePhoto(p.photo);
     $("pwTitle").textContent = `${p.nickname}님 맞나요?`;
     $("pwDesc").textContent = drawn
-      ? "비밀번호를 입력하면 나의 마니또를 알려줄게냥 🐾"
+      ? "비밀번호를 입력하면 우리 가족 중 나의 마니또를 알려줄게냥 🐾"
       : "아직 뽑기 전이에요. 비밀번호를 확인하고 등록을 취소할 수도 있어요.";
     $("pwDlg").showModal();
   }
@@ -378,7 +378,7 @@ function start() {
     name.textContent = target.nickname;
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "12월 12일까지 몰래몰래 선물 준비하자냥 🐾 이 화면은 아무한테도 보여주지 마!";
+    note.textContent = "12월 25일 대전집에서 짠! 그때까지 몰래몰래 선물 준비하자냥 🐾 엄마 아빠한테도 비밀이야!";
     result.append(lead, pol, name, note, closeButton("쉿, 닫기 🤫"));
 
     gift.onclick = () => {

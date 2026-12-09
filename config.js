@@ -9,4 +9,4 @@ export const firebaseConfig = {
 };
 
 // 이벤트 이름 (바꾸면 완전히 새로운 마니또 방이 만들어져요)
-export const EVENT_ID = "rani-christmas-2026";
+export const EVENT_ID = "rani-family-christmas-2026";

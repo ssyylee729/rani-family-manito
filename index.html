@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>라니네 크리스마스 마니또 🎁</title>
-  <meta property="og:title" content="라니네 크리스마스 마니또 🎁" />
-  <meta property="og:description" content="닉네임·사진·비밀번호 등록하고 나만의 마니또를 확인하라냥 🐾" />
+  <title>라니네 패밀리 크리스마스 마니또 🎄</title>
+  <meta property="og:title" content="라니네 패밀리 크리스마스 마니또 🎄" />
+  <meta property="og:description" content="12월 25일 대전집에서 만나요! 사진·닉네임 등록하고 우리 가족 마니또를 확인하라냥 🐾" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
@@ -20,9 +20,9 @@
     <header class="hero">
       <img class="rani" src="assets/rani.jpg" alt="산타모자를 쓴 라니" />
       <div>
-        <p class="eyebrow">RANI'S</p>
+        <p class="eyebrow">RANI'S FAMILY</p>
         <h1><span class="script">Secret Manito</span></h1>
-        <p class="sub">크리스마스 걸즈나잇 · 12.12 SAT</p>
+        <p class="sub">패밀리 크리스마스 · 12.25 FRI · 대전집</p>
       </div>
     </header>
 
@@ -30,7 +30,7 @@
 
     <section id="setupNotice" class="notice hidden">
       <b>👀 미리보기 모드</b>
-      <p>Firebase 설정 전이라 등록 내용이 <b>이 브라우저에만</b> 저장돼요.<br />친구들과 함께 쓰려면 <code>config.js</code>에 Firebase 설정값을 넣어주세요.</p>
+      <p>Firebase 설정 전이라 등록 내용이 <b>이 브라우저에만</b> 저장돼요.<br />가족들과 함께 쓰려면 <code>config.js</code>에 Firebase 설정값을 넣어주세요.</p>
     </section>
 
     <section id="app" class="hidden">
@@ -44,7 +44,7 @@
       </div>
 
       <footer class="foot">
-        <p>🔒 비밀번호는 이 기기 밖으로 나가지 않아요. 뽑기 결과도 각자 비밀번호로 잠겨 있어서<br />뽑기 버튼을 누른 사람도, 라니도 다른 사람의 마니또는 몰라요.</p>
+        <p>🔒 비밀번호는 이 기기 밖으로 나가지 않아요. 뽑기 결과도 각자 비밀번호로 잠겨 있어서<br />뽑기 버튼을 누른 사람도, 엄마 아빠도, 라니도 다른 사람의 마니또는 몰라요.</p>
         <button class="link-btn small" id="resetBtn" type="button">다시 뽑기</button>
       </footer>
     </section>
@@ -53,13 +53,13 @@
   <!-- 등록 모달 -->
   <dialog id="registerDlg" class="dlg">
     <form id="registerForm" method="dialog">
-      <h2>🎄 마니또 참여하기</h2>
+      <h2>🎄 가족 마니또 참여하기</h2>
       <label class="photo-pick">
         <input type="file" id="photoInput" accept="image/*" hidden />
         <span class="polaroid big"><img id="photoPreview" alt="" /><span class="ph" id="photoPh">📷<br />사진 고르기</span></span>
       </label>
       <label class="field">닉네임
-        <input id="nickInput" maxlength="12" autocomplete="off" placeholder="예) 루돌프" required />
+        <input id="nickInput" maxlength="12" autocomplete="off" placeholder="예) 막내, 큰이모, 아빠" required />
       </label>
       <label class="field">비밀번호 <small>(4자 이상)</small>
         <input id="pwInput" type="password" minlength="4" autocomplete="new-password" required />
@@ -100,7 +100,7 @@
 
   <!-- 초대장 -->
   <dialog id="inviteDlg" class="dlg invite">
-    <img src="assets/invite.jpg" alt="라니의 크리스마스 걸즈나잇 초대장" />
+    <img src="assets/invite.jpg" alt="라니네 패밀리 크리스마스 초대장" />
     <button class="btn ghost" type="button" data-close>닫기</button>
   </dialog>
 
